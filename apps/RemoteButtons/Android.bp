@@ -1,0 +1,58 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// The remote independent part of the app. Each device builds an android_app with this library and
+// the programmer of its remotes, declared in the app's manifest (see RemoteProgrammer.kt), in a
+// namespace that imports device/lineage/atv:
+//
+// android_app {
+//     name: "XiaomiRemoteButtons",
+//     srcs: ["src/**/*.kt"],
+//     manifest: "AndroidManifest.xml",
+//     sdk_version: "system_current",
+//     product_specific: true,
+//     privileged: true,
+//     privapp_allowlist: ":RemoteButtons_privapp_allowlist",
+//     asset_dirs: ["assets"],
+//     required: ["default-permissions_org.lineageos.remotebuttons.xml"],
+//     static_libs: ["RemoteButtons-core"],
+// }
+android_library {
+    name: "RemoteButtons-core",
+    srcs: [
+        "src/**/*.java",
+        "src/**/*.kt",
+    ],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    sdk_version: "system_current",
+    product_specific: true,
+    static_libs: [
+        "androidx.core_core-ktx",
+        "androidx.fragment_fragment-ktx",
+        "androidx.leanback_leanback",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-viewmodel-ktx",
+        "androidx.slice_slice-builders",
+        "androidx.slice_slice-core",
+        "kotlinx-coroutines-android",
+    ],
+    optimize: {
+        // The programmer factories are only named in the manifest
+        proguard_flags_files: ["proguard.flags"],
+    },
+}
+
+filegroup {
+    name: "RemoteButtons_privapp_allowlist",
+    srcs: ["privapp_allowlist_org.lineageos.remotebuttons.xml"],
+}
+
+prebuilt_etc {
+    name: "default-permissions_org.lineageos.remotebuttons.xml",
+    src: "default-permissions_org.lineageos.remotebuttons.xml",
+    sub_dir: "default-permissions",
+    product_specific: true,
+}

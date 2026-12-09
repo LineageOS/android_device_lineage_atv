@@ -1,0 +1,4 @@
+# Programmer factories are created by name from the app's manifest, see RemoteProgrammers
+-keep class * implements org.lineageos.remotebuttons.remote.RemoteProgrammer$Factory {
+    public <init>();
+}

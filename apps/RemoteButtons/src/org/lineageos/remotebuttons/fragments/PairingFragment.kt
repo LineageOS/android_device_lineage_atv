@@ -17,12 +17,14 @@ import kotlinx.coroutines.launch
 import org.lineageos.remotebuttons.R
 import org.lineageos.remotebuttons.database.Brand
 import org.lineageos.remotebuttons.ir.DeviceType
+import org.lineageos.remotebuttons.ir.IrKey
 import org.lineageos.remotebuttons.viewmodels.SetupViewModel
 import org.lineageos.remotebuttons.viewmodels.SetupViewModel.Pairing
 
 /**
  * Tries the brand's code sets one by one: each is sent to the remote, then a chime plays and the
- * user tells whether the remote's volume buttons change the TV volume.
+ * user tells whether the remote's volume buttons change the TV volume. Once one does, the user
+ * tries its power button, and its input button if the remote has one.
  */
 class PairingFragment : RemoteButtonsGuidedStepFragment() {
 
@@ -90,6 +92,31 @@ class PairingFragment : RemoteButtonsGuidedStepFragment() {
                     )
             }
 
+            is Pairing.Checking -> {
+                val power = state.key == IrKey.POWER
+                title?.setText(
+                    if (power) R.string.check_power_title else R.string.check_input_title
+                )
+                description?.text =
+                    getString(
+                        if (power) R.string.check_power_description
+                        else R.string.check_input_description
+                    ) + "\n\n" + attempt(state.index, state.count)
+                actions =
+                    if (power) {
+                        listOf(
+                            action(ACTION_CHECK_YES, R.string.action_yes),
+                            action(ACTION_NO, R.string.action_no),
+                            action(ACTION_CHECK_NO, R.string.action_keep_volume),
+                        )
+                    } else {
+                        listOf(
+                            action(ACTION_CHECK_YES, R.string.action_yes),
+                            action(ACTION_CHECK_NO, R.string.action_no_input),
+                        )
+                    }
+            }
+
             is Pairing.Error -> {
                 title?.setText(R.string.pairing_error_title)
                 description?.text =
@@ -104,6 +131,9 @@ class PairingFragment : RemoteButtonsGuidedStepFragment() {
             }
 
             Pairing.Exhausted -> add(parentFragmentManager, FailedFragment.newInstance(brand.name))
+
+            is Pairing.Done ->
+                add(parentFragmentManager, DoneFragment.newInstance(brand.name, state.keys))
         }
     }
 
@@ -115,10 +145,9 @@ class PairingFragment : RemoteButtonsGuidedStepFragment() {
 
     override fun onGuidedActionClicked(action: GuidedAction) {
         when (action.id) {
-            ACTION_YES -> {
-                viewModel.confirm()
-                add(parentFragmentManager, DoneFragment.newInstance(brand.name))
-            }
+            ACTION_YES -> viewModel.confirm()
+            ACTION_CHECK_YES -> viewModel.checkPassed()
+            ACTION_CHECK_NO -> viewModel.checkFailed()
 
             ACTION_NO -> viewModel.next()
             ACTION_RETRY -> viewModel.retry()
@@ -144,6 +173,8 @@ class PairingFragment : RemoteButtonsGuidedStepFragment() {
         private const val ACTION_NO = 2L
         private const val ACTION_CHOOSE = 3L
         private const val ACTION_RETRY = 4L
+        private const val ACTION_CHECK_YES = 5L
+        private const val ACTION_CHECK_NO = 6L
 
         fun newInstance(type: DeviceType, brand: Brand) =
             PairingFragment().apply {

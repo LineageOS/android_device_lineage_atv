@@ -20,6 +20,8 @@ import org.lineageos.remotebuttons.audio.TestTone
 import org.lineageos.remotebuttons.database.Brand
 import org.lineageos.remotebuttons.ir.CodeSet
 import org.lineageos.remotebuttons.ir.DeviceType
+import org.lineageos.remotebuttons.ir.IrKey
+import org.lineageos.remotebuttons.remote.RemoteProgrammer
 import org.lineageos.remotebuttons.remote.RemoteProgrammers
 import org.lineageos.remotebuttons.repository.SetupRepository
 
@@ -34,7 +36,13 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
         /** The remote has code set [index]; waiting for the user to try the volume buttons. */
         data class Ready(val index: Int, val count: Int) : Pairing
 
+        /** The volume works with code set [index]; waiting for the user to try [key]. */
+        data class Checking(val index: Int, val count: Int, val key: IrKey) : Pairing
+
         data class Error(val index: Int, val count: Int, val message: String) : Pairing
+
+        /** The code set is kept; [keys] send IR. */
+        data class Done(val keys: Set<IrKey>) : Pairing
 
         /** Every code set of the brand was tried. */
         data object Exhausted : Pairing
@@ -49,6 +57,13 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
     val pairing = _pairing.asStateFlow()
 
     private var codeSets: List<CodeSet> = emptyList()
+
+    /** What the remote was last programmed with, and the buttons it has. */
+    private var programmed: CodeSet? = null
+    private var remoteKeys: Set<IrKey> = emptySet()
+
+    /** The keys of [programmed] still to try after the volume. */
+    private var checks: List<IrKey> = emptyList()
     private var brand: Brand? = null
     private var job: Job? = null
 
@@ -69,7 +84,7 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
     val codeSetCount
         get() = codeSets.size
 
-    /** "No": the volume did not respond, move on to the next code set. */
+    /** "No": the volume or power did not respond, move on to the next code set. */
     fun next() {
         val current = currentIndex() ?: return
         if (current + 1 >= codeSets.size) {
@@ -86,9 +101,35 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
 
     fun pick(index: Int) = tryCodeSet(index)
 
-    /** "Yes": keep the code set currently in the remote. */
+    /** "Yes": the volume works; try the other keys of the code set in the remote. */
     fun confirm() {
         tone.stop()
+        val index = currentIndex() ?: return
+        _pairing.value = nextCheck(index)
+    }
+
+    /** "Yes": the key being checked works. */
+    fun checkPassed() {
+        val state = _pairing.value as? Pairing.Checking ?: return
+        checks = checks.drop(1)
+        _pairing.value = nextCheck(state.index)
+    }
+
+    /** "No" for the key being checked, keeping the rest: the remote sends Bluetooth for it. */
+    fun checkFailed() {
+        val state = _pairing.value as? Pairing.Checking ?: return
+        val codeSet = programmed ?: return
+        program(state.index, codeSet.copy(keys = codeSet.keys - state.key)) {
+            checks = checks.drop(1)
+            nextCheck(state.index)
+        }
+    }
+
+    private fun nextCheck(index: Int): Pairing =
+        checks.firstOrNull()?.let { Pairing.Checking(index, codeSets.size, it) } ?: finish(index)
+
+    /** Keeps the code set in the remote. */
+    private fun finish(index: Int): Pairing {
         // The remote now sets the TV's volume, so like Xiaomi's setup leave the box at full volume.
         audioManager.setStreamVolume(
             AudioManager.STREAM_MUSIC,
@@ -96,9 +137,8 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
             0,
         )
         HdmiVolume.setControlledByTv(getApplication(), true)
-        val index = currentIndex() ?: return
         repository.setConfigured("${brand?.name} (${codeSets[index].id.substringAfterLast('/')})")
-        _pairing.value = Pairing.Idle
+        return Pairing.Done(programmed?.keys.orEmpty().keys intersect remoteKeys)
     }
 
     fun stopPairing() {
@@ -127,11 +167,22 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
         when (val p = _pairing.value) {
             is Pairing.Programming -> p.index
             is Pairing.Ready -> p.index
+            is Pairing.Checking -> p.index
             is Pairing.Error -> p.index
             else -> null
         }
 
     private fun tryCodeSet(index: Int) {
+        val codeSet = codeSets[index]
+        program(index, codeSet) { programmer ->
+            checks = CHECKED_KEYS.filter { it in programmer.keys && it in codeSet.keys }
+            tone.start()
+            Pairing.Ready(index, codeSets.size)
+        }
+    }
+
+    /** Sends [codeSet] to the remote, then moves to the state [then] returns. */
+    private fun program(index: Int, codeSet: CodeSet, then: (RemoteProgrammer) -> Pairing) {
         job?.cancel()
         tone.stop()
         val count = codeSets.size
@@ -140,16 +191,18 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
             viewModelScope.launch {
                 _pairing.value =
                     try {
-                        programmers.withRemote(repository.remoteAddress) { remote, session ->
-                            val codeSet = codeSets[index]
-                            check(remote.programmer.supports(codeSet)) {
-                                "This remote cannot send these codes"
+                        val programmer =
+                            programmers.withRemote(repository.remoteAddress) { remote, session ->
+                                check(remote.programmer.supports(codeSet)) {
+                                    "This remote cannot send these codes"
+                                }
+                                remote.programmer.program(session, codeSet)
+                                repository.remoteAddress = remote.address
+                                remote.programmer
                             }
-                            remote.programmer.program(session, codeSet)
-                            repository.remoteAddress = remote.address
-                        }
-                        tone.start()
-                        Pairing.Ready(index, count)
+                        programmed = codeSet
+                        remoteKeys = programmer.keys
+                        then(programmer)
                     } catch (e: CancellationException) {
                         // Superseded by another attempt or by leaving the step: not a failure.
                         throw e
@@ -168,5 +221,8 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
 
     private companion object {
         const val TAG = "SetupViewModel"
+
+        /** Keys tried after the volume, in this order, when the remote and code set have them. */
+        val CHECKED_KEYS = listOf(IrKey.POWER, IrKey.INPUT)
     }
 }

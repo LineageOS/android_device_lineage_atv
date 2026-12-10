@@ -19,8 +19,9 @@ import org.lineageos.remotebuttons.ir.IrKey
 /**
  * IR code sets from an SQLite database bundled as an app asset, with the layout of the stock Xiaomi
  * database: `brand(id, name, initial)`, `type_brand_rank(type, brand, rank)`, `brand_code_set(type,
- * brand, code_set, rank)` and `code_set(id, descriptor, power, vol_up, vol_down)`. Types are 2 for
- * TVs and 7 for soundbars and receivers.
+ * brand, code_set, rank)` and `code_set(id, descriptor, power, vol_up, vol_down)`, plus optional
+ * columns for other [IrKey]s, named by their ids. Types are 2 for TVs and 7 for soundbars and
+ * receivers.
  *
  * Keys become [IrCode.Raw] codes of [Spec.format], and a code set's descriptor its
  * [CodeSet.rawParameters].
@@ -46,7 +47,7 @@ class BundledIrDatabase private constructor(context: Context, private val spec: 
         )
         db.execSQL(
             "CREATE TABLE code_set (id INTEGER PRIMARY KEY, descriptor TEXT, " +
-                "power TEXT, vol_up TEXT, vol_down TEXT)"
+                "power TEXT, vol_up TEXT, vol_down TEXT, input TEXT)"
         )
         db.execSQL("CREATE INDEX brand_code_set_idx ON brand_code_set (type, brand, rank)")
     }
@@ -72,19 +73,22 @@ class BundledIrDatabase private constructor(context: Context, private val spec: 
         withContext(Dispatchers.IO) {
             readableDatabase
                 .rawQuery(
-                    "SELECT s.id, s.descriptor, s.power, s.vol_up, s.vol_down FROM brand_code_set r " +
+                    "SELECT s.* FROM brand_code_set r " +
                         "JOIN code_set s ON s.id = r.code_set WHERE r.type = ? AND r.brand = ? ORDER BY r.rank",
                     arrayOf(type.dbId.toString(), brand.id),
                 )
                 .use { c ->
+                    val id = c.getColumnIndexOrThrow("id")
+                    val descriptor = c.getColumnIndexOrThrow("descriptor")
+                    // Databases may lack the columns of some keys
+                    val columns =
+                        IrKey.entries.mapNotNull { key ->
+                            c.getColumnIndex(key.id).takeIf { it >= 0 }?.let { key to it }
+                        }
                     buildList {
                         while (c.moveToNext()) {
                             val keys =
-                                listOf(
-                                        IrKey.POWER to 2,
-                                        IrKey.VOLUME_UP to 3,
-                                        IrKey.VOLUME_DOWN to 4,
-                                    )
+                                columns
                                     .mapNotNull { (key, column) ->
                                         c.getString(column)?.let {
                                             key to IrCode.Raw(spec.format, it)
@@ -93,9 +97,9 @@ class BundledIrDatabase private constructor(context: Context, private val spec: 
                                     .toMap()
                             add(
                                 CodeSet(
-                                    "${spec.idPrefix}/${c.getInt(0)}",
+                                    "${spec.idPrefix}/${c.getInt(id)}",
                                     keys,
-                                    rawParameters = c.getString(1),
+                                    rawParameters = c.getString(descriptor),
                                 )
                             )
                         }

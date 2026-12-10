@@ -10,6 +10,7 @@ import android.content.Context
 import java.util.UUID
 import org.lineageos.remotebuttons.database.IrDatabase
 import org.lineageos.remotebuttons.ir.CodeSet
+import org.lineageos.remotebuttons.ir.IrKey
 
 /**
  * Programs the IR buttons of one family of Bluetooth remotes.
@@ -26,10 +27,14 @@ import org.lineageos.remotebuttons.ir.CodeSet
  * See [RemoteProgrammers].
  */
 interface RemoteProgrammer {
+    /** The buttons the remote can send IR from; it ignores the other keys of code sets. */
+    val keys: Set<IrKey>
+        get() = setOf(IrKey.POWER, IrKey.VOLUME_UP, IrKey.VOLUME_DOWN)
+
     /** Whether every code of [codeSet] can be sent to this remote. */
     fun supports(codeSet: CodeSet): Boolean
 
-    /** Makes the remote send [codeSet]'s codes from its power and volume buttons. */
+    /** Makes the remote send [codeSet]'s codes from those of its buttons it has. */
     suspend fun program(session: GattSession, codeSet: CodeSet)
 
     /** Makes the remote stop sending IR. */

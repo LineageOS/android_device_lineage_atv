@@ -52,9 +52,20 @@
     <string name="action_skip">Skip this code set</string>
     <string name="action_other_brand">Choose another brand</string>
 
+    <!-- Setup: once the volume works, trying the other buttons of the code set -->
+    <string name="check_power_title">Try the power button</string>
+    <string name="check_power_description">Press the power button on the remote: your device should turn off. Press it again to turn it back on. Did it work?</string>
+    <string name="action_keep_volume">No, just keep the volume buttons</string>
+    <string name="check_input_title">Try the input button</string>
+    <string name="check_input_description">Press the input button on the remote. Does your device switch to another input?</string>
+    <string name="action_no_input">No, don\'t use it for this device</string>
+
     <!-- Setup: result. %1$s: brand name, e.g. "Samsung" -->
     <string name="done_title">The remote now controls your %1$s</string>
     <string name="done_description">The power and volume buttons send infrared commands.</string>
+    <string name="done_description_power_input">The power, volume and input buttons send infrared commands.</string>
+    <string name="done_description_input">The volume and input buttons send infrared commands.</string>
+    <string name="done_description_volume">The volume buttons send infrared commands.</string>
     <string name="failed_title">No %1$s code set worked</string>
     <string name="failed_description">You can try them again, or pick another brand: some devices are sold under several names.</string>
 

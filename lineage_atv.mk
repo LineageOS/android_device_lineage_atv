@@ -108,6 +108,10 @@ PRODUCT_PACKAGES += \
     LineageGoogleSetupWraithOverlay \
     LineageGoogleSetupWraithPairingOverlay
 
+# DocumentsUI
+PRODUCT_PACKAGES += \
+    DocumentsUI
+
 # Settings
 PRODUCT_PACKAGES += \
     TvSettingsTwoPanel

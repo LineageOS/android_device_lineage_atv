@@ -29,7 +29,10 @@ import org.lineageos.remotebuttons.repository.SetupRepository
  */
 class IrSliceProvider : SliceProvider(Manifest.permission.WRITE_SECURE_SETTINGS) {
 
-    override fun onCreateSliceProvider() = true
+    override fun onCreateSliceProvider(): Boolean {
+        context?.let { RemoteRegistry.retainBonded(it) }
+        return true
+    }
 
     override fun onBindSlice(sliceUri: Uri): Slice? {
         val context = context ?: return null
@@ -38,6 +41,8 @@ class IrSliceProvider : SliceProvider(Manifest.permission.WRITE_SECURE_SETTINGS)
         val oldPolicy = StrictMode.getThreadPolicy()
         StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.LAX)
         return try {
+            RemoteRegistry.retainBonded(context)
+            if (RemoteRegistry.irRemotes(context).isEmpty()) return null
             val repository = SetupRepository(context)
             when (sliceUri.path) {
                 PATH_MAIN -> mainSlice(context, sliceUri, repository)

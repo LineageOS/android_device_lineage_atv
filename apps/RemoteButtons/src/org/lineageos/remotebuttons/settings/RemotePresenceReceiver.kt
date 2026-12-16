@@ -7,7 +7,6 @@ package org.lineageos.remotebuttons.settings
 
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothDevice
-import android.bluetooth.BluetoothManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -51,12 +50,14 @@ class RemotePresenceReceiver : BroadcastReceiver() {
 
             BluetoothDevice.ACTION_ACL_DISCONNECTED -> {
                 if (device == null || device.address !in RemoteRegistry.devices(appContext)) return
+                RemoteRegistry.retainBonded(appContext)
+                if (device.address !in RemoteRegistry.devices(appContext)) return
                 val pending = goAsync()
                 CoroutineScope(Dispatchers.IO).launch {
                     try {
-                        // The bond is removed just after the link goes down.
+                        // The bond may be removed just after the link goes down.
                         delay(UNPAIR_DELAY_MS)
-                        forgetUnpaired(appContext)
+                        RemoteRegistry.retainBonded(appContext)
                     } finally {
                         pending.finish()
                     }
@@ -64,7 +65,7 @@ class RemotePresenceReceiver : BroadcastReceiver() {
             }
 
             // Also catches remotes unpaired while this receiver could not hear about it.
-            Intent.ACTION_BOOT_COMPLETED -> forgetUnpaired(appContext)
+            Intent.ACTION_BOOT_COMPLETED -> RemoteRegistry.retainBonded(appContext)
         }
     }
 
@@ -80,17 +81,6 @@ class RemotePresenceReceiver : BroadcastReceiver() {
                 }
             }
             .onFailure { Log.w(TAG, "Cannot check ${device.address}", it) }
-    }
-
-    private fun forgetUnpaired(context: Context) {
-        val bonded =
-            context
-                .getSystemService(BluetoothManager::class.java)
-                .adapter
-                ?.bondedDevices
-                ?.map { it.address }
-                .orEmpty()
-        RemoteRegistry.retain(context, bonded)
     }
 
     private companion object {

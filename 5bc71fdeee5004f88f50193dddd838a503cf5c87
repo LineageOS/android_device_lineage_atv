@@ -16,6 +16,24 @@
       "message": "Re-import the translations. There is an update already.",
       "revId": "5bc71fdeee5004f88f50193dddd838a503cf5c87",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4b357d_9b865f1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26349
+      },
+      "writtenOn": "2026-12-16T18:39:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50fac9d8_172a8727",
+      "revId": "5bc71fdeee5004f88f50193dddd838a503cf5c87",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }

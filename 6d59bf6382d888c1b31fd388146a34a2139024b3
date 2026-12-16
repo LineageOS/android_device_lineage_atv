@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3326af16_b9f81a60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3917
+      },
+      "writtenOn": "2026-12-16T23:34:06Z",
+      "side": 1,
+      "message": "Verified on wade where I have two remotes (one with and one without). Dropping the onn GATT IR remote now removed the button menu now.",
+      "revId": "6d59bf6382d888c1b31fd388146a34a2139024b3",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}

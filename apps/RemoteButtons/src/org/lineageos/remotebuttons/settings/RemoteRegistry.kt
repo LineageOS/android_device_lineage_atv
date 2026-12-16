@@ -5,9 +5,12 @@
 
 package org.lineageos.remotebuttons.settings
 
+import android.annotation.SuppressLint
+import android.bluetooth.BluetoothManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import android.net.Uri
 import org.lineageos.remotebuttons.SetupWizardActivity
 import org.lineageos.remotebuttons.remote.RemoteProgrammer
 
@@ -28,6 +31,10 @@ object RemoteRegistry {
     private val IR_COMPONENTS: List<Class<*>> =
         listOf(IrSliceProvider::class.java, SetupWizardActivity::class.java)
 
+    // TV Settings' "Remotes & Accessories" slice, which checks whether IrSliceProvider is enabled.
+    private val TV_SETTINGS_ACCESSORIES_SLICE_URI: Uri =
+        Uri.parse("content://com.android.tv.settings.accessories.sliceprovider/general")
+
     fun devices(context: Context): Set<String> = get(context, KEY_DEVICES)
 
     fun irRemotes(context: Context): Set<String> = get(context, KEY_IR_REMOTES)
@@ -44,6 +51,19 @@ object RemoteRegistry {
         val ir = irRemotes(context).let { if (programmer != null) it + address else it - address }
         prefs(context).edit().putString(KEY_PROGRAMMER_PREFIX + address, programmer).apply()
         save(context, devices(context) + address, ir)
+    }
+
+    /** Forgets remembered devices that are no longer bonded. */
+    @SuppressLint("MissingPermission")
+    fun retainBonded(context: Context) {
+        val bonded =
+            context
+                .getSystemService(BluetoothManager::class.java)
+                .adapter
+                ?.bondedDevices
+                ?.map { it.address }
+                .orEmpty()
+        retain(context, bonded)
     }
 
     /** Forgets the devices not in [bonded]. */
@@ -74,12 +94,22 @@ object RemoteRegistry {
             } else {
                 PackageManager.COMPONENT_ENABLED_STATE_DISABLED
             }
+        var changed = false
         for (component in components) {
-            context.packageManager.setComponentEnabledSetting(
-                ComponentName(context, component),
-                state,
-                PackageManager.DONT_KILL_APP,
-            )
+            val name = ComponentName(context, component)
+            if (context.packageManager.getComponentEnabledSetting(name) != state) {
+                context.packageManager.setComponentEnabledSetting(
+                    name,
+                    state,
+                    PackageManager.DONT_KILL_APP,
+                )
+                changed = true
+            }
+        }
+        if (changed) {
+            runCatching {
+                context.contentResolver.notifyChange(TV_SETTINGS_ACCESSORIES_SLICE_URI, null)
+            }
         }
     }
 

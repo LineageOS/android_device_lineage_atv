@@ -15,14 +15,15 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import org.lineageos.remotebuttons.remote.GattSession
 import org.lineageos.remotebuttons.remote.RemoteProgrammer
 import org.lineageos.remotebuttons.remote.RemoteProgrammers
 
 /**
- * Keeps [RemoteRegistry] up to date: a Bluetooth LE device is checked for an infrared service the
- * first time it connects, and remembered until it is unpaired. Each programmer can also read the
- * remote then, see [RemoteProgrammer.Factory.onFirstConnection].
+ * Keeps [RemoteRegistry] up to date: a bonded Bluetooth LE device is checked for an infrared
+ * service the first time it connects, and remembered until it is unpaired. Each programmer can also
+ * read the remote then, see [RemoteProgrammer.Factory.onFirstConnection].
  *
  * Bond state changes are not delivered to manifest receivers, but unpairing first disconnects the
  * device, so remembered devices that are no longer bonded are dropped shortly after a disconnect.
@@ -70,7 +71,14 @@ class RemotePresenceReceiver : BroadcastReceiver() {
     }
 
     private suspend fun check(context: Context, device: BluetoothDevice) {
-        runCatching {
+        // A remote being paired connects before the bond is complete, and its services cannot be
+        // read until then. Nothing checks it again while it stays connected, so wait for the bond.
+        if (!awaitBond(device)) {
+            Log.i(TAG, "${device.address} is not bonded, checking it on its next connection")
+            return
+        }
+        for (attempt in 1..CHECK_ATTEMPTS) {
+            val result = runCatching {
                 GattSession.open(context, device).use { session ->
                     val factory = RemoteProgrammers.factoryFor(context, session)
                     RemoteRegistry.add(context, device.address, factory?.javaClass?.name)
@@ -80,11 +88,32 @@ class RemotePresenceReceiver : BroadcastReceiver() {
                     }
                 }
             }
-            .onFailure { Log.w(TAG, "Cannot check ${device.address}", it) }
+            if (result.isSuccess) return
+            Log.w(
+                TAG,
+                "Cannot check ${device.address} (attempt $attempt)",
+                result.exceptionOrNull(),
+            )
+            if (attempt < CHECK_ATTEMPTS) delay(RETRY_DELAY_MS)
+        }
     }
+
+    /** Waits until [device] is bonded, for at most [BOND_TIMEOUT_MS]. */
+    private suspend fun awaitBond(device: BluetoothDevice): Boolean =
+        withTimeoutOrNull(BOND_TIMEOUT_MS) {
+            while (device.bondState != BluetoothDevice.BOND_BONDED) delay(BOND_POLL_MS)
+            true
+        } ?: false
 
     private companion object {
         const val TAG = "RemotePresence"
         const val UNPAIR_DELAY_MS = 3_000L
+
+        // Together with GattSession's timeouts, this stays below the 60s a background broadcast
+        // may take with goAsync().
+        const val BOND_TIMEOUT_MS = 15_000L
+        const val BOND_POLL_MS = 500L
+        const val CHECK_ATTEMPTS = 2
+        const val RETRY_DELAY_MS = 2_000L
     }
 }

@@ -19,19 +19,17 @@ class SetupRepository(context: Context) {
     private val prefs = appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     /**
-     * The code sets for the remote that was last programmed, or else for the first remote with
-     * infrared: each remote family has its own code format.
+     * The code sets for the remote at [address], by default the one that was last programmed, or
+     * else for the first remote with infrared: each remote family has its own code format.
      */
-    val database: IrDatabase
-        get() {
-            val address =
-                remoteAddress ?: RemoteRegistry.irRemotes(appContext).sorted().firstOrNull()
-            val factory =
-                address?.let {
-                    RemoteProgrammers.factory(appContext, RemoteRegistry.programmer(appContext, it))
-                } ?: RemoteProgrammers.factories(appContext).first()
-            return factory.database(appContext)
-        }
+    fun database(address: String? = remoteAddress): IrDatabase {
+        val remote = address ?: RemoteRegistry.irRemotes(appContext).sorted().firstOrNull()
+        val factory =
+            remote?.let {
+                RemoteProgrammers.factory(appContext, RemoteRegistry.programmer(appContext, it))
+            } ?: RemoteProgrammers.factories(appContext).first()
+        return factory.database(appContext)
+    }
 
     /** Address of the remote that was last programmed. */
     var remoteAddress: String?

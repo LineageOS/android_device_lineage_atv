@@ -49,6 +49,16 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     val repository = SetupRepository(application)
+
+    /**
+     * The remote to program: the one just paired when the setup was opened for it, or else the
+     * programmable remote the user navigates the setup with. When neither is known, the one
+     * programmed last, see [SetupRepository.remoteAddress].
+     */
+    var targetAddress: String? = null
+
+    private val remoteAddress: String?
+        get() = targetAddress ?: repository.remoteAddress
     private val programmers = RemoteProgrammers(application)
     private val tone = TestTone(application)
     private val audioManager = application.getSystemService(AudioManager::class.java)
@@ -67,16 +77,17 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
     private var brand: Brand? = null
     private var job: Job? = null
 
-    suspend fun brands(type: DeviceType) = repository.database.brands(type)
+    suspend fun brands(type: DeviceType) = repository.database(remoteAddress).brands(type)
 
-    suspend fun popularBrands(type: DeviceType) = repository.database.popularBrands(type)
+    suspend fun popularBrands(type: DeviceType) =
+        repository.database(remoteAddress).popularBrands(type)
 
     fun startPairing(type: DeviceType, brand: Brand) {
         this.brand = brand
         job?.cancel()
         job =
             viewModelScope.launch {
-                codeSets = repository.database.codeSets(type, brand)
+                codeSets = repository.database(remoteAddress).codeSets(type, brand)
                 tryCodeSet(0)
             }
     }
@@ -150,7 +161,7 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
     /** Clears the remote's IR codes. */
     suspend fun clear(): Result<Unit> =
         try {
-            programmers.withRemote(repository.remoteAddress) { remote, session ->
+            programmers.withRemote(remoteAddress) { remote, session ->
                 remote.programmer.clear(session)
             }
             repository.setConfigured(null)
@@ -192,7 +203,7 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
                 _pairing.value =
                     try {
                         val programmer =
-                            programmers.withRemote(repository.remoteAddress) { remote, session ->
+                            programmers.withRemote(remoteAddress) { remote, session ->
                                 check(remote.programmer.supports(codeSet)) {
                                     "This remote cannot send these codes"
                                 }

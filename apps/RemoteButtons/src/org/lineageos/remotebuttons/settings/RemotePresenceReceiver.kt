@@ -10,12 +10,14 @@ import android.bluetooth.BluetoothDevice
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.provider.Settings
 import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import org.lineageos.remotebuttons.MainActivity
 import org.lineageos.remotebuttons.remote.GattSession
 import org.lineageos.remotebuttons.remote.RemoteProgrammer
 import org.lineageos.remotebuttons.remote.RemoteProgrammers
@@ -23,7 +25,8 @@ import org.lineageos.remotebuttons.remote.RemoteProgrammers
 /**
  * Keeps [RemoteRegistry] up to date: a bonded Bluetooth LE device is checked for an infrared
  * service the first time it connects, and remembered until it is unpaired. Each programmer can also
- * read the remote then, see [RemoteProgrammer.Factory.onFirstConnection].
+ * read the remote then, see [RemoteProgrammer.Factory.onFirstConnection]. A remote that can be
+ * programmed opens the button setup right after it was paired.
  *
  * Bond state changes are not delivered to manifest receivers, but unpairing first disconnects the
  * device, so remembered devices that are no longer bonded are dropped shortly after a disconnect.
@@ -86,9 +89,14 @@ class RemotePresenceReceiver : BroadcastReceiver() {
                         runCatching { it.onFirstConnection(session, device) }
                             .onFailure { e -> Log.w(TAG, "${it.javaClass.name} failed", e) }
                     }
+                    factory != null
                 }
             }
-            if (result.isSuccess) return
+            if (result.isSuccess) {
+                // Opened once the session is closed, as the setup connects to the remote itself.
+                if (result.getOrThrow()) offerSetup(context, device)
+                return
+            }
             Log.w(
                 TAG,
                 "Cannot check ${device.address} (attempt $attempt)",
@@ -96,6 +104,23 @@ class RemotePresenceReceiver : BroadcastReceiver() {
             )
             if (attempt < CHECK_ATTEMPTS) delay(RETRY_DELAY_MS)
         }
+    }
+
+    /**
+     * Opens the button setup for a remote that was just paired and can be programmed, as the user
+     * is holding it now. Not while the setup wizard runs, which has its own step for it. Only
+     * happens once per pairing: a remote is checked again only after it was unpaired.
+     */
+    private fun offerSetup(context: Context, device: BluetoothDevice) {
+        if (Settings.Secure.getInt(context.contentResolver, TV_USER_SETUP_COMPLETE, 0) == 0) return
+        Log.i(TAG, "${device.address} can be programmed, opening the button setup")
+        val intent =
+            Intent(context, MainActivity::class.java)
+                .putExtra(MainActivity.EXTRA_START, MainActivity.START_SETUP)
+                .putExtra(MainActivity.EXTRA_ADDRESS, device.address)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        runCatching { context.startActivity(intent) }
+            .onFailure { Log.w(TAG, "Cannot open the button setup", it) }
     }
 
     /** Waits until [device] is bonded, for at most [BOND_TIMEOUT_MS]. */
@@ -115,5 +140,8 @@ class RemotePresenceReceiver : BroadcastReceiver() {
         const val BOND_POLL_MS = 500L
         const val CHECK_ATTEMPTS = 2
         const val RETRY_DELAY_MS = 2_000L
+
+        // Settings.Secure.TV_USER_SETUP_COMPLETE, hidden
+        const val TV_USER_SETUP_COMPLETE = "tv_user_setup_complete"
     }
 }

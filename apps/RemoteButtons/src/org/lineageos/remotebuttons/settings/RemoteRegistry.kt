@@ -53,17 +53,15 @@ object RemoteRegistry {
         save(context, devices(context) + address, ir)
     }
 
-    /** Forgets remembered devices that are no longer bonded. */
+    /**
+     * Forgets remembered devices that are no longer bonded. Does nothing while Bluetooth is off, as
+     * no device is reported as bonded then.
+     */
     @SuppressLint("MissingPermission")
     fun retainBonded(context: Context) {
-        val bonded =
-            context
-                .getSystemService(BluetoothManager::class.java)
-                .adapter
-                ?.bondedDevices
-                ?.map { it.address }
-                .orEmpty()
-        retain(context, bonded)
+        val adapter = context.getSystemService(BluetoothManager::class.java).adapter
+        if (adapter?.isEnabled != true) return
+        retain(context, adapter.bondedDevices.map { it.address })
     }
 
     /** Forgets the devices not in [bonded]. */

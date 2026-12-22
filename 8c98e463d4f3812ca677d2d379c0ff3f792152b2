@@ -16,6 +16,24 @@
       "message": "Someone else tested the chain?",
       "revId": "8c98e463d4f3812ca677d2d379c0ff3f792152b2",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "762533a1_5e6f4096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16185
+      },
+      "writtenOn": "2026-12-22T00:24:26Z",
+      "side": 1,
+      "message": "yup, in last build before I leave for vacay.",
+      "parentUuid": "0103e9b3_39a9c865",
+      "revId": "8c98e463d4f3812ca677d2d379c0ff3f792152b2",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }

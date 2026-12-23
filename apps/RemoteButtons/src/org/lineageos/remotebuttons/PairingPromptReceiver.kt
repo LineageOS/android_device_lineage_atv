@@ -42,6 +42,10 @@ class PairingPromptReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val appContext = context.applicationContext
+        if (!appContext.resources.getBoolean(R.bool.config_pairingPromptEnabled)) {
+            return
+        }
+
         val boot =
             when (intent.action) {
                 Intent.ACTION_BOOT_COMPLETED -> true

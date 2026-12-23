@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Whether to open TV Settings' Bluetooth pairing screen when no remote
+         or input device is left. Only for devices whose remote is Bluetooth only
+         and that cannot be controlled otherwise. -->
+    <bool name="config_pairingPromptEnabled">false</bool>
+</resources>

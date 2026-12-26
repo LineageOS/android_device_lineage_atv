@@ -39,7 +39,7 @@ key usage 0x0c0007 BUTTON_3 WAKE
 #GOOGLE PLAY
 key usage 0x0c0009 BUTTON_8 WAKE
 #ALL APPS
-key usage 0x0c01A2 F9
+key usage 0x0c01A2 ALL_APPS
 #NETFLIX
 key usage 0x0c0077 BUTTON_4 WAKE
 #YOUTUBE
@@ -47,3 +47,36 @@ key usage 0x0c0078 BUTTON_3 WAKE
 #GOOGLE PLAY
 key usage 0x0c0079 BUTTON_8 WAKE
 #added by askey for WH-5349 ->end
+
+# B049 buttons
+key 2     1
+key 3     2
+key 4     3
+key 5     4
+key 6     5
+key 7     6
+key 8     7
+key 9     8
+key 10    9
+key 11    0
+key 111   DEL
+
+key 189   SETTINGS
+key 358   INFO
+key 439   SEARCH
+
+key 402   CHANNEL_UP
+key 403   CHANNEL_DOWN
+
+key 168   MEDIA_REWIND
+key 208   MEDIA_FAST_FORWARD
+
+key 185   PROG_RED
+key 186   PROG_GREEN
+key 187   PROG_YELLOW
+key 188   PROG_BLUE
+
+key 65    F3           # Calendar
+key 66    BUTTON_12    # TV360
+key 87    F2           # TV
+key 378   F7           # Video

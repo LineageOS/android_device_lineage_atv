@@ -39,7 +39,7 @@ key usage 0x0c0007 BUTTON_3 WAKE
 #GOOGLE PLAY
 key usage 0x0c0009 BUTTON_8 WAKE
 #ALL APPS
-key usage 0x0c01A2 F9
+key usage 0x0c01A2 ALL_APPS
 #NETFLIX
 key usage 0x0c0077 BUTTON_4 WAKE
 #YOUTUBE
@@ -47,3 +47,57 @@ key usage 0x0c0078 BUTTON_3 WAKE
 #GOOGLE PLAY
 key usage 0x0c0079 BUTTON_8 WAKE
 #added by askey for WH-5349 ->end
+
+# B049 Remote (DV9135)
+key 2     1
+key 3     2
+key 4     3
+key 5     4
+key 6     5
+key 7     6
+key 8     7
+key 9     8
+key 10    9
+key 11    0
+key 14    DEL
+
+key 65    F3 # GUIDE
+key 66    BUTTON_12		# last Channel
+key 87    F2 # Channel list
+key 88    AT
+key 139   MENU
+
+key 111   DEL
+
+key 164   MEDIA_PLAY_PAUSE
+key 166   MEDIA_STOP
+key 168   MEDIA_REWIND
+key 189   SETTINGS		# SETTINGS
+key 208   MEDIA_FAST_FORWARD
+
+key 185   PROG_RED #PROG_RED
+key 186   PROG_GREEN #PROG_GREEN
+key 187   PROG_YELLOW #PROG_YELLOW
+key 188   PROG_BLUE #PROG_BLUE
+key 358   INFO
+key 378   F7 # F6 - Video
+key 439   SEARCH # F5 - SEARCH
+
+key 402   CHANNEL_UP
+key 403   CHANNEL_DOWN
+key usage 0x000700ce   AT
+
+key 192   F8  # movies
+key 64    F9  # viettel voice assistant/account
+key 183   F11  # playlist
+
+key 59    BUTTON_4		# YOUTUBE
+key 61    BUTTON_5		# PLAYSTORE
+key 63    BUTTON_8		# KEYCODE_PRIMEVIDEO
+
+key 582   F12  # viettel_assistant
+key 379   BUTTON_10 # viettel_home
+key usage 0x000c0060  STEM_1  # music
+key 370   STEM_2  #sport
+key usage 0x000c0065   STEM_3  # game
+key usage 0x000c0067   F4		# last Channel

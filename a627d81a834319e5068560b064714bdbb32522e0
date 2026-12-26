@@ -16,6 +16,23 @@
       "message": "The F9 button on B016 is ALL_APPS on B049",
       "revId": "a627d81a834319e5068560b064714bdbb32522e0",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "711dd500_9214c8ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32674
+      },
+      "writtenOn": "2026-12-26T08:08:28Z",
+      "side": 1,
+      "message": "This BT remote came out of box with tifa (dv9135)",
+      "revId": "a627d81a834319e5068560b064714bdbb32522e0",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }

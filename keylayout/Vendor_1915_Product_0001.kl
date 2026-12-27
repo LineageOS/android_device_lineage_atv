@@ -30,4 +30,3 @@ key 116   POWER
 key usage 0x0c00b3    MEDIA_FAST_FORWARD
 key usage 0x0c00cd    MEDIA_PLAY_PAUSE
 key usage 0x0c00b4    MEDIA_REWIND
-

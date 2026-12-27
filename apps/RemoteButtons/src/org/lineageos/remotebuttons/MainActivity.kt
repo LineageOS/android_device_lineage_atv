@@ -80,15 +80,15 @@ class MainActivity : FragmentActivity() {
         val irRemotes = RemoteRegistry.irRemotes(this)
         val adapter = getSystemService(BluetoothManager::class.java).adapter ?: return null
         return runCatching {
-                adapter.bondedDevices
-                    .filter { it.address in irRemotes }
-                    .filter { device ->
-                        device.name?.let { name == it || name.startsWith("$it ") } == true
-                    }
-                    // Remotes of the same model share a name: keep the previous choice then.
-                    .singleOrNull()
-                    ?.address
-            }
+            adapter.bondedDevices
+                .filter { it.address in irRemotes }
+                .filter { device ->
+                    device.name?.let { name == it || name.startsWith("$it ") } == true
+                }
+                // Remotes of the same model share a name: keep the previous choice then.
+                .singleOrNull()
+                ?.address
+        }
             .getOrNull()
     }
 

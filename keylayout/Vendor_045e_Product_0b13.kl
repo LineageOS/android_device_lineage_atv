@@ -47,4 +47,3 @@ axis 0x0a LTRIGGER
 # (D-pad is reported as analog. Each axis has range from -1 to 1.)
 axis 0x10 HAT_X
 axis 0x11 HAT_Y
-

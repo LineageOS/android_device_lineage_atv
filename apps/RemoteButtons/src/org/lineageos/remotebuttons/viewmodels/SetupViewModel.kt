@@ -59,6 +59,7 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
 
     private val remoteAddress: String?
         get() = targetAddress ?: repository.remoteAddress
+
     private val programmers = RemoteProgrammers(application)
     private val tone = TestTone(application)
     private val audioManager = application.getSystemService(AudioManager::class.java)
@@ -85,11 +86,10 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
     fun startPairing(type: DeviceType, brand: Brand) {
         this.brand = brand
         job?.cancel()
-        job =
-            viewModelScope.launch {
-                codeSets = repository.database(remoteAddress).codeSets(type, brand)
-                tryCodeSet(0)
-            }
+        job = viewModelScope.launch {
+            codeSets = repository.database(remoteAddress).codeSets(type, brand)
+            tryCodeSet(0)
+        }
     }
 
     val codeSetCount
@@ -198,32 +198,31 @@ class SetupViewModel(application: Application) : AndroidViewModel(application) {
         tone.stop()
         val count = codeSets.size
         _pairing.value = Pairing.Programming(index, count)
-        job =
-            viewModelScope.launch {
-                _pairing.value =
-                    try {
-                        val programmer =
-                            programmers.withRemote(remoteAddress) { remote, session ->
-                                check(remote.programmer.supports(codeSet)) {
-                                    "This remote cannot send these codes"
-                                }
-                                remote.programmer.program(session, codeSet)
-                                repository.remoteAddress = remote.address
-                                remote.programmer
+        job = viewModelScope.launch {
+            _pairing.value =
+                try {
+                    val programmer =
+                        programmers.withRemote(remoteAddress) { remote, session ->
+                            check(remote.programmer.supports(codeSet)) {
+                                "This remote cannot send these codes"
                             }
-                        programmed = codeSet
-                        remoteKeys = programmer.keys
-                        then(programmer)
-                    } catch (e: CancellationException) {
-                        // Superseded by another attempt or by leaving the step: not a failure.
-                        throw e
-                    } catch (e: Exception) {
-                        Log.e(TAG, "Programming code set $index failed", e)
-                        // The remote may have been paired again under a new address.
-                        repository.remoteAddress = null
-                        Pairing.Error(index, count, e.message ?: e.toString())
-                    }
-            }
+                            remote.programmer.program(session, codeSet)
+                            repository.remoteAddress = remote.address
+                            remote.programmer
+                        }
+                    programmed = codeSet
+                    remoteKeys = programmer.keys
+                    then(programmer)
+                } catch (e: CancellationException) {
+                    // Superseded by another attempt or by leaving the step: not a failure.
+                    throw e
+                } catch (e: Exception) {
+                    Log.e(TAG, "Programming code set $index failed", e)
+                    // The remote may have been paired again under a new address.
+                    repository.remoteAddress = null
+                    Pairing.Error(index, count, e.message ?: e.toString())
+                }
+        }
     }
 
     override fun onCleared() {

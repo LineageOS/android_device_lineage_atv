@@ -55,34 +55,32 @@ class RemoteProgrammers(private val context: Context) {
      * Read-only diagnostics: lists the services of every paired LE device and which programmer
      * matches. Nothing is written to the remotes.
      */
-    suspend fun describe(): String =
-        buildString {
-                appendLine("programmers: ${factories(context).map { it.javaClass.name }}")
-                for (device in
-                    adapter.bondedDevices.filter {
-                        it.type != BluetoothDevice.DEVICE_TYPE_CLASSIC
-                    }) {
-                    appendLine("${device.name} ${device.address}")
-                    val session =
-                        runCatching { GattSession.open(context, device) }
-                            .onFailure { appendLine("  cannot connect: ${it.message}") }
-                            .getOrNull() ?: continue
-                    session.use {
-                        session.services.forEach { service ->
-                            appendLine("  service ${service.uuid}")
-                            service.characteristics.forEach {
-                                appendLine(
-                                    "    characteristic ${it.uuid} properties=0x%x"
-                                        .format(it.properties)
-                                )
-                            }
-                        }
-                        val match = factoryFor(context, session)?.javaClass?.name ?: "none"
-                        appendLine("  programmer: $match")
+    suspend fun describe(): String = buildString {
+        appendLine("programmers: ${factories(context).map { it.javaClass.name }}")
+        for (device in
+            adapter.bondedDevices.filter {
+                it.type != BluetoothDevice.DEVICE_TYPE_CLASSIC
+            }) {
+            appendLine("${device.name} ${device.address}")
+            val session =
+                runCatching { GattSession.open(context, device) }
+                    .onFailure { appendLine("  cannot connect: ${it.message}") }
+                    .getOrNull() ?: continue
+            session.use {
+                session.services.forEach { service ->
+                    appendLine("  service ${service.uuid}")
+                    service.characteristics.forEach {
+                        appendLine(
+                            "    characteristic ${it.uuid} properties=0x%x".format(it.properties)
+                        )
                     }
                 }
+                val match = factoryFor(context, session)?.javaClass?.name ?: "none"
+                appendLine("  programmer: $match")
             }
-            .also { report -> report.lines().forEach { Log.i(TAG, it) } }
+        }
+    }
+        .also { report -> report.lines().forEach { Log.i(TAG, it) } }
 
     companion object {
         private const val TAG = "RemoteProgrammers"
@@ -124,11 +122,11 @@ class RemoteProgrammers(private val context: Context) {
                 .mapNotNull { key ->
                     val className = metaData.getString(key)
                     runCatching {
-                            Class.forName(className!!)
-                                .asSubclass(RemoteProgrammer.Factory::class.java)
-                                .getDeclaredConstructor()
-                                .newInstance()
-                        }
+                        Class.forName(className!!)
+                            .asSubclass(RemoteProgrammer.Factory::class.java)
+                            .getDeclaredConstructor()
+                            .newInstance()
+                    }
                         .onFailure { Log.e(TAG, "Cannot load programmer $key=$className", it) }
                         .getOrNull()
                 }

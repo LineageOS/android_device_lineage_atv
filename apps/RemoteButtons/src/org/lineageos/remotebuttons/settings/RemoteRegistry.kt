@@ -17,9 +17,9 @@ import org.lineageos.remotebuttons.remote.RemoteProgrammer
 /**
  * The paired Bluetooth LE devices already checked, and the remotes among them that can be
  * programmed with infrared codes, with the [RemoteProgrammer.Factory] that programs them; some
- * remotes only have Bluetooth. Keeps the matching TV
- * Settings entry and Setup Wizard step enabled while there is one: TV Settings hides an entry while
- * its provider cannot be resolved, and the setup wizards skip disabled steps.
+ * remotes only have Bluetooth. Keeps the matching TV Settings entry and Setup Wizard step enabled
+ * while there is one: TV Settings hides an entry while its provider cannot be resolved, and the
+ * setup wizards skip disabled steps.
  */
 object RemoteRegistry {
     private const val PREFS = "remote_presence"

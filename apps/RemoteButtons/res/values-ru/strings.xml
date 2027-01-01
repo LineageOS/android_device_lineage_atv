@@ -4,7 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <string name="app_name">Пульт управления</string>
+    <string name="app_name">Кнопки пульта</string>
     <string name="settings_title">Настройка кнопок пульта</string>
     <string name="permission_needed">Необходимо разрешение Bluetooth для настройки пульта</string>
     <string name="setup_prompt_title">Управляйте вашим ТВ с помощью этого пульта</string>
@@ -28,7 +28,7 @@
     <string name="pairing_programming">Отправка кодов на пульт…</string>
     <string name="pairing_title">Попробовать кнопки громкости</string>
     <string name="pairing_description">Наведите пульт на устройство и нажмите кнопку Vol+ или Vol-. Изменилась ли громкость музыки?</string>
-    <string name="pairing_attempt">Набор кодов %1$d из %2$d</string>
+    <string name="pairing_attempt">Установка кода %1$d из %2$d</string>
     <string name="pairing_error_title">Не удалось настроить пульт</string>
     <string name="pairing_error_description">Убедитесь, что пульт сопряжен и находится поблизости. (%1$s)</string>
     <string name="code_set_item">Код %1$d установлен</string>
@@ -38,9 +38,18 @@
     <string name="action_try_again">Попробуйте еще раз</string>
     <string name="action_skip">Пропустить установку этого кода</string>
     <string name="action_other_brand">Выбрать другого производителя</string>
+    <string name="check_power_title">Попробовать кнопку питания</string>
+    <string name="check_power_description">Нажмите кнопку питания на пульте: устройство должно выключиться. Нажмите ее еще раз, чтобы снова включить устройство. Получилось?</string>
+    <string name="action_keep_volume">Нет, просто сохранить кнопки громкости</string>
+    <string name="check_input_title">Попробовать кнопку источника</string>
+    <string name="check_input_description">Нажмите кнопку выбора источника на пульте. Устройство переключается на другой источник сигнала?</string>
+    <string name="action_no_input">Нет, не использовать для этого устройства</string>
     <string name="done_title">Теперь пульт управляет вашим %1$s</string>
     <string name="done_description">Кнопки питания и громкости передают команды по ИК-порту</string>
-    <string name="failed_title">Ни один набор кодов %1$s не сработал</string>
+    <string name="done_description_power_input">Кнопки питания, громкости и источника передают команды по ИК-порту</string>
+    <string name="done_description_input">Кнопки громкости и источника передают команды по ИК-порту</string>
+    <string name="done_description_volume">Кнопки громкости передают команды по ИК-порту</string>
+    <string name="failed_title">Ни один настроенный код %1$s не сработал</string>
     <string name="failed_description">Вы можете попробовать настроить их снова или выбрать другого производителя - бывает, что одно и то же устройство продается под разными названиями.</string>
     <string name="clear_title">Очистить настройки ИК-порта пульта?</string>
     <string name="clear_description">Удаление инфракрасных кодов с пульта дистанционного управления, включая коды, установленные другими приложениями. Пульт перестанет управлять вашим устройством, пока оно не будет настроено снова.</string>

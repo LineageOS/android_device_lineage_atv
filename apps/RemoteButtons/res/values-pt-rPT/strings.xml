@@ -38,12 +38,21 @@
     <string name="action_try_again">Tentar novamente</string>
     <string name="action_skip">Ignorar este conjunto de códigos</string>
     <string name="action_other_brand">Escolha outra marca</string>
+    <string name="check_power_title">Experimente o botão de ligar/desligar</string>
+    <string name="check_power_description">Pressione o botão de ligar/desligar do comando: o seu dispositivo deve desligar-se. Pressione novamente para ligar. Funcionou?</string>
+    <string name="action_keep_volume">Não, manter apenas os botões de volume</string>
+    <string name="check_input_title">Experimente o botão de seleção de entrada</string>
+    <string name="check_input_description">Pressione o botão de seleção de entrada do comando. O seu dispositivo mudou para outra entrada ou apresentou a lista de entradas?</string>
+    <string name="action_no_input">Não, não utilizar neste dispositivo</string>
     <string name="done_title">O comando agora controla o seu dispositivo %1$s</string>
     <string name="done_description">Os botões de ligar/desligar e de volume enviam comandos por infravermelhos.</string>
+    <string name="done_description_power_input">Os botões de ligar/desligar, de volume e de seleção de entrada enviam comandos por infravermelhos.</string>
+    <string name="done_description_input">Os botões de ligar/desligar e de seleção de entrada enviam comandos por infravermelhos.</string>
+    <string name="done_description_volume">Os botões de volume enviam comandos por infravermelhos.</string>
     <string name="failed_title">Nenhum código definido para %1$s funcionou</string>
     <string name="failed_description">Pode tentar novamente, ou escolher outra marca: alguns dispositivos são vendidos sob vários nomes.</string>
-    <string name="clear_title">Limpar as configurações IR do comando?</string>
-    <string name="clear_description">Remove os códigos infravermelhos do comando, incluindo códigos configurados por outras aplicações. O comando deixará de controlar o seu dispositivo até que seja configurado novamente.</string>
+    <string name="clear_title">Limpar as configurações de infravermelhos do comando?</string>
+    <string name="clear_description">Remove os códigos de infravermelhos do comando, incluindo códigos configurados por outras aplicações. O comando deixará de controlar o seu dispositivo até que seja configurado novamente.</string>
     <string name="clear_done">Configuração do comando limpa</string>
     <string name="clear_failed">Não é possível alcançar o comando</string>
 </resources>

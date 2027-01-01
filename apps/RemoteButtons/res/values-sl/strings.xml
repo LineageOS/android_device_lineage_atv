@@ -38,8 +38,17 @@
     <string name="action_try_again">Poskusi znova</string>
     <string name="action_skip">Preskoči ta nabor kod</string>
     <string name="action_other_brand">Izberi drugo znamko</string>
+    <string name="check_power_title">Preizkusi gumb za vklop</string>
+    <string name="check_power_description">Pritisnite gumb za vklop na daljincu: vaša naprava se bi morala izklopiti. Pritisnite ga ponovno, da ga vklopite nazaj. Je delovalo?</string>
+    <string name="action_keep_volume">Ne, obdrži gumba za glasnost</string>
+    <string name="check_input_title">Preizkusi gumb za vhod</string>
+    <string name="check_input_description">Pritisnite gumb za vhod na daljincu. Ali vaša naprava preklopi na drug vhod?</string>
+    <string name="action_no_input">Ne, ne uporabljaj ga za to napravo</string>
     <string name="done_title">Daljinec zdaj upravlja vaš %1$s</string>
     <string name="done_description">Gumbi za vklop in glasnost pošiljajo infrardeče ukaze.</string>
+    <string name="done_description_power_input">Gumbi za vklop, glasnost in vhod pošiljajo infrardeče ukaze.</string>
+    <string name="done_description_input">Gumbi za glasnost in vhod pošiljajo infrardeče ukaze.</string>
+    <string name="done_description_volume">Gumba za glasnost pošiljata infrardeče ukaze.</string>
     <string name="failed_title">Noben nabor kod %1$s ni deloval</string>
     <string name="failed_description">Lahko jih poizkusite ponovno ali izberete drugo znamko: nekatere naprave se prodajajo pod več imeni.</string>
     <string name="clear_title">Počisti infrardečo nastavitev daljinca?</string>

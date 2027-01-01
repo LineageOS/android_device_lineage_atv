@@ -38,8 +38,17 @@
     <string name="action_try_again">Thử lại</string>
     <string name="action_skip">Bỏ qua bộ mã này</string>
     <string name="action_other_brand">Chọn một thương hiệu khác</string>
+    <string name="check_power_title">Hãy thử nút nguồn</string>
+    <string name="check_power_description">Nhấn nút nguồn trên điều khiển: Thiết bị của bạn sẽ tắt. Nhấn nút đó một lần nữa để bật lại. Nó có hoạt động không?</string>
+    <string name="action_keep_volume">Không, chỉ giữ lại các nút âm lượng</string>
+    <string name="check_input_title">Hãy thử nút đầu vào</string>
+    <string name="check_input_description">Nhấn nút đầu vào trên điều khiển từ xa. Thiết bị của bạn có chuyển sang đầu vào khác không?</string>
+    <string name="action_no_input">Không, đừng dùng nó cho thiết bị này</string>
     <string name="done_title">Điều khiển từ xa giờ đây điều khiển %1$s của bạn</string>
     <string name="done_description">Các nút nguồn và âm lượng gửi lệnh hồng ngoại.</string>
+    <string name="done_description_power_input">Các nút nguồn, âm lượng và đầu vào gửi đi các lệnh hồng ngoại.</string>
+    <string name="done_description_input">Các nút âm lượng và nút đầu vào gửi đi các lệnh hồng ngoại.</string>
+    <string name="done_description_volume">Các nút âm lượng gửi đi các lệnh hồng ngoại.</string>
     <string name="failed_title">Không có bộ mã %1$s nào hoạt động</string>
     <string name="failed_description">Bạn có thể thử lại chúng, hoặc chọn một thương hiệu khác: Một số thiết bị được bán dưới nhiều tên gọi khác nhau.</string>
     <string name="clear_title">Xóa thiết lập hồng ngoại (IR) của điều khiển từ xa?</string>

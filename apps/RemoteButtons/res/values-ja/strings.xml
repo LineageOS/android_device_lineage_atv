@@ -4,11 +4,11 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <string name="app_name">リモートボタン</string>
-    <string name="settings_title">リモートボタンの設定</string>
-    <string name="permission_needed">リモコンをプログラムするには Bluetooth の権限が必要です。</string>
+    <string name="app_name">リモコンボタン</string>
+    <string name="settings_title">リモコンボタンの設定</string>
+    <string name="permission_needed">リモコンをプログラムするには Bluetooth 権限が必要です。</string>
     <string name="setup_prompt_title">このリモコンでテレビを制御します</string>
-    <string name="setup_prompt_description">このリモコンは赤外線を利用して、テレビ、サウンドバー、またはレシーバーの電源のオン／オフや音量の調整を行えます。設定は「設定」＞「リモコンと周辺機器」で後から変更することも可能です。</string>
+    <string name="setup_prompt_description">このリモコンは赤外線を利用して、テレビ、サウンドバー、またはレシーバーの電源のオン／オフや音量の調整を行えます。設定は「設定」＞「リモコンと周辺機器」で後から変更することもできます。</string>
     <string name="setup_prompt_set_up">今すぐ設定</string>
     <string name="setup_prompt_skip">スキップ</string>
     <string name="welcome_description">リモコンは赤外線を使用して、テレビ、サウンドバー、または受信機のオンオフや音量変更ができます。</string>
@@ -38,8 +38,17 @@
     <string name="action_try_again">もう一度試す</string>
     <string name="action_skip">このコードセットをスキップ</string>
     <string name="action_other_brand">他のブランドを選択</string>
+    <string name="check_power_title">電源ボタンを試してください</string>
+    <string name="check_power_description">リモコンの電源ボタンを押してください。デバイスがオフになるはずです。もう一度押すとオンになります。動作しましたか？</string>
+    <string name="action_keep_volume">いいえ（音量ボタンをそのままにする）</string>
+    <string name="check_input_title">入力ボタンを試してください</string>
+    <string name="check_input_description">リモコンの入力ボタンを押してください。デバイスが別の入力に切り替わりますか？</string>
+    <string name="action_no_input">いいえ（このデバイスでは使用しない）</string>
     <string name="done_title">%1$s を制御できるようになりました</string>
-    <string name="done_description">電源ボタンと音量ボタンで赤外線コマンドを送信します。</string>
+    <string name="done_description">電源、音量ボタンで赤外線コマンドを送信します。</string>
+    <string name="done_description_power_input">電源、音量、入力ボタンで赤外線コマンドを送信します。</string>
+    <string name="done_description_input">音量、入力ボタンで赤外線コマンドを送信します。</string>
+    <string name="done_description_volume">音量ボタンで赤外線コマンドを送信します。</string>
     <string name="failed_title">%1$s コードセットが動作しませんでした</string>
     <string name="failed_description">もう一度試すか、別のブランドを選んでください。一部のデバイスは別ブランドの名前で販売されていることがあります。</string>
     <string name="clear_title">リモコンの IR 設定をクリアしますか？</string>

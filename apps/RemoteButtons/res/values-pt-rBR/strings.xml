@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Botões do controle remoto</string>
+    <string name="settings_title">Configurar botões do controle remoto</string>
+    <string name="permission_needed">A permissão Bluetooth é necessária para programar o controle remoto.</string>
+    <string name="setup_prompt_title">Controle sua TV</string>
+    <string name="setup_prompt_description">O controle remoto pode ligar e desligar sua TV, barra de som ou receptor e alterar seu volume usando infravermelho. Você também pode fazer isso mais tarde em Configurações &gt; Remotos &amp; Acessórios.</string>
+    <string name="setup_prompt_set_up">Configurar agora</string>
+    <string name="setup_prompt_skip">Pular</string>
+    <string name="welcome_description">O controle remoto pode ligar e desligar sua TV, barra sonora ou receptor e alterar seu volume usando infravermelho.</string>
+    <string name="status_configured">Configurado para %1$s.</string>
+    <string name="status_not_configured">Nada foi configurado ainda.</string>
+    <string name="action_set_up">Configurar</string>
+    <string name="action_clear">Limpar configuração</string>
+    <string name="notice_title">Controle sua TV</string>
+    <string name="notice_description">Os códigos serão testados um por um. A música toca durante cada tentativa para você ouvir se o volume do som mudou. Certifique-se de que o som não está silenciado.</string>
+    <string name="device_type_title">O que o controle deve alterar?</string>
+    <string name="device_type_tv">Apenas minha TV</string>
+    <string name="device_type_soundbar">Uma barra de som</string>
+    <string name="device_type_receiver">Um repector</string>
+    <string name="brand_title_tv">Qual é a marca da sua TV?</string>
+    <string name="brand_title_soundbar">Qual é a marca da sua barra de som?</string>
+    <string name="brand_title_receiver">Qual é a marca do seu receptor?</string>
+    <string name="pairing_programming">Enviando códigos para o controle remoto…</string>
+    <string name="pairing_title">Teste os botões de volume</string>
+    <string name="pairing_description">Aponte o controle remoto para o seu dispositivo e pressione Vol+ ou Vol-. O volume da música muda?</string>
+    <string name="pairing_attempt">Conjunto de códigos %1$d de %2$d</string>
+    <string name="pairing_error_title">Não foi possível programar o controle remoto</string>
+    <string name="pairing_error_description">Certifique-se de que o controle está emparelhado e nas proximidades. (%1$s)</string>
+    <string name="code_set_item">Conjunto de códigos %1$d</string>
+    <string name="action_yes">Sim</string>
+    <string name="action_no">Não, tente o próximo</string>
+    <string name="action_choose_code_set">Escolha um conjunto de códigos</string>
+    <string name="action_try_again">Tentar novamente</string>
+    <string name="action_skip">Pular este conjunto de códigos</string>
+    <string name="action_other_brand">Escolher outra marca</string>
+    <string name="check_power_title">Teste o botão liga/desliga</string>
+    <string name="check_power_description">Pressione o botão liga/desliga no controle remoto: seu dispositivo deve desligar. Pressione novamente para ligá-lo novamente. Funcionou?</string>
+    <string name="action_keep_volume">Não, mantenha apenas os botões de volume</string>
+    <string name="check_input_title">Teste o botão de entradas</string>
+    <string name="check_input_description">Pressione o botão de entradas no controle remoto. O seu dispositivo muda para outra entrada?</string>
+    <string name="action_no_input">Não, não utilizar para este dispositivo</string>
+    <string name="done_title">O controle remoto agora controla sua %1$s</string>
+    <string name="done_description">Os botões de liga/desliga e volume enviam comandos infravermelhos.</string>
+    <string name="done_description_power_input">Os botões de liga/desliga, volume e entrada enviam comandos infravermelhos.</string>
+    <string name="done_description_input">Os botões de volume e entrada enviam comandos infravermelhos.</string>
+    <string name="done_description_volume">Os botões de volume enviam comandos infravermelhos.</string>
+    <string name="failed_title">Nenhum conjunto de códigos de %1$s funcionou</string>
+    <string name="failed_description">Você pode tentar novamente ou escolher outra marca: alguns dispositivos são vendidos sob vários nomes.</string>
+    <string name="clear_title">Limpar as configurações IR do controle remoto?</string>
+    <string name="clear_description">Remove os códigos infravermelhos do controle remoto, incluindo códigos configurados por outros aplicativos. O controle remoto parará de controlar o seu dispositivo até que ele seja configurado novamente.</string>
+    <string name="clear_done">Configuração do controle remoto limpa</string>
+    <string name="clear_failed">Não foi possível alcançar o controle remoto</string>
+</resources>

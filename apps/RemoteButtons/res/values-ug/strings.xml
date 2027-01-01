@@ -38,8 +38,17 @@
     <string name="action_try_again">قايتا سىنا</string>
     <string name="action_skip">بۇ كود توپلىمىدىن ئاتلا</string>
     <string name="action_other_brand">باشقا ماركىنى تاللاڭ</string>
+    <string name="check_power_title">توك مەنبە توپچىنى سىنا</string>
+    <string name="check_power_description">تىزگىنەكتىكى توك مەنبە توپچە بېسىلسا: ئۈسكۈنىڭىز تاقىلىشى كېرەك. قايتا بېسىلسا ئۇ قايتا ئېچىلىدۇ. ئۇ ئىشلىدىمۇ؟</string>
+    <string name="action_keep_volume">ياق، ئاۋاز توپچىنى ساقلاپ قال</string>
+    <string name="check_input_title">كىرگۈزۈش توپچىنى سىنا</string>
+    <string name="check_input_description">تىزگىنەكتىكى كىرگۈزۈش توپچە بېسىلسا: ئۈسكۈنىڭىز باشقا كىرگۈزۈشكە ئالماشتىدۇ؟</string>
+    <string name="action_no_input">ياق، ئۇنى بۇ ئۈسكۈنىدە ئىشلەتمە</string>
     <string name="done_title">ھازىر تىزگىنەك %1$s نى باشقۇرىدۇ</string>
     <string name="done_description">توك مەنبە ۋە ئاۋاز توپچە ئىنفىرا قىزىل نۇردا بۇيرۇق يوللايدۇ.</string>
+    <string name="done_description_power_input">توك مەنبە، ئاۋاز ۋە كىرگۈزۈش توپچە ئىنفىرا قىزىل نۇردا بۇيرۇق يوللايدۇ.</string>
+    <string name="done_description_input">ئاۋاز ۋە كىرگۈزۈش توپچە ئىنفىرا قىزىل نۇردا بۇيرۇق يوللايدۇ.</string>
+    <string name="done_description_volume">ئاۋاز توپچە ئىنفىرا قىزىل نۇردا بۇيرۇق يوللايدۇ.</string>
     <string name="failed_title">ھېچقانداق %1$s كود توپلىمى ئىشلىمىدى</string>
     <string name="failed_description">قايتا سىناڭ ياكى باشقا ماركىنى تاللاڭ: بەزى ئۈسكۈنە بىر قانچە ماركىدا سېتىلىدۇ.</string>
     <string name="clear_title">تىزگىنەكنىڭ ئىنفىرا قىزىل نۇر تەڭشىكىنى تازىلامدۇ؟</string>

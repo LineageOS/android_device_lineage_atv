@@ -7,6 +7,10 @@
     <string name="app_name">Botones del mando a distancia</string>
     <string name="settings_title">Configurar botones del mando a distancia</string>
     <string name="permission_needed">Se necesita el permiso de Bluetooth para programar el mando a distancia.</string>
+    <string name="setup_prompt_title">Controla tu televisor con este mando a distancia</string>
+    <string name="setup_prompt_description">El mando a distancia puede encender y apagar tu televisor, la barra de sonido o el receptor y cambiar su volumen usando infrarrojos. También puedes hacer esto más adelante en Ajustes &gt; Mando a distancia &amp; Accesorios.</string>
+    <string name="setup_prompt_set_up">Configurar ahora</string>
+    <string name="setup_prompt_skip">Omitir</string>
     <string name="welcome_description">El mando a distancia puede encender y apagar tu televisor, barra de sonido o receptor, así como ajustar el volumen mediante infrarrojos.</string>
     <string name="status_configured">Configurar para %1$s.</string>
     <string name="status_not_configured">Todavía no hay nada configurado.</string>
@@ -22,6 +26,7 @@
     <string name="brand_title_soundbar">¿De qué marca es tu barra de sonido?</string>
     <string name="brand_title_receiver">¿De qué marca es tu receptor?</string>
     <string name="pairing_programming">Enviando códigos al mando…</string>
+    <string name="pairing_title">Probar los botones del volumen</string>
     <string name="pairing_description">Apunta con el mando a distancia hacia tu dispositivo y pulsa Vol+ o Vol-. ¿Cambia el volumen de la música?</string>
     <string name="pairing_attempt">Conjunto de códigos %1$d de %2$d</string>
     <string name="pairing_error_title">No se pudo programar el mando a distancia</string>
@@ -32,8 +37,18 @@
     <string name="action_choose_code_set">Elige un conjunto de códigos</string>
     <string name="action_try_again">Inténtalo de nuevo</string>
     <string name="action_skip">Omitir este conjunto de códigos</string>
+    <string name="action_other_brand">Elige otra marca</string>
+    <string name="check_power_title">Probar el botón de encendido</string>
+    <string name="check_power_description">Presiona el botón de encendido en el mando a distancia: tu dispositivo debería apagarse. Presiónalo de nuevo para volver a encenderlo. ¿Ha funcionado?</string>
+    <string name="action_keep_volume">No, mantener solo los botones de volumen.</string>
+    <string name="check_input_title">Prueba el botón de entrada</string>
+    <string name="check_input_description">Presiona el botón de entrada del mando a distancia. ¿Cambia la entrada en tu dispositivo?</string>
+    <string name="action_no_input">No, no lo utilices para este dispositivo</string>
     <string name="done_title">El mando a distancia ahora controla tu %1$s</string>
     <string name="done_description">Los botones de encendido y volumen envían comandos infrarrojos.</string>
+    <string name="done_description_power_input">Los botones de encendido, volumen y entrada envían comandos infrarrojos.</string>
+    <string name="done_description_input">Los botones de volumen y entrada envían comandos infrarrojos.</string>
+    <string name="done_description_volume">Los botones de volumen envían comandos infrarrojos.</string>
     <string name="failed_title">No ha funcionado ningún conjunto de códigos %1$s</string>
     <string name="failed_description">Puedes volver a probarlos o elegir otra marca: algunos dispositivos se venden bajo distintos nombres.</string>
     <string name="clear_title">¿Eliminar la configuración de infrarrojos del mando a distancia?</string>

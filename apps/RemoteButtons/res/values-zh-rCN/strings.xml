@@ -6,9 +6,9 @@
 <resources>
     <string name="app_name">遥控器</string>
     <string name="settings_title">设置遥控器</string>
-    <string name="permission_needed">需要蓝牙权限来设置遥控器</string>
-    <string name="setup_prompt_title">用这个遥控器控制你的电视</string>
-    <string name="setup_prompt_description">遥控器可以通过红外线控制电视、音响或接收器的开关机和音量调节。您也可以稍后在“设置” &gt; “遥控器和配件”中进行这些设置。</string>
+    <string name="permission_needed">需要蓝牙授权以初始化遥控器</string>
+    <string name="setup_prompt_title">用遥控器控制电视</string>
+    <string name="setup_prompt_description">遥控器可以通过红外线控制电视、音响或接收器的开关机和音量调节。您也可以稍后在“设置” &gt; “遥控器 &amp; 配件”中进行这些设置。</string>
     <string name="setup_prompt_set_up">现在设置</string>
     <string name="setup_prompt_skip">跳过</string>
     <string name="welcome_description">遥控器可以使用红外线开关你的电视、回音壁或功放，并改变其音量。</string>
@@ -38,12 +38,21 @@
     <string name="action_try_again">再试一次</string>
     <string name="action_skip">跳过此编码</string>
     <string name="action_other_brand">选择另一个品牌</string>
-    <string name="done_title">这个遥控器现在会控制你的%1$s</string>
-    <string name="done_description">电源和音量键会发送红外信号</string>
-    <string name="failed_title">没有 %1$s 代码可用</string>
-    <string name="failed_description">你可以再试一次，或者选择另一品牌。有些设备会以不同名称销售</string>
+    <string name="check_power_title">测试电源键</string>
+    <string name="check_power_description">按下遥控器上的电源按钮：您的设备应该关闭。再次按下它来重新开启。它是否正常工作？</string>
+    <string name="action_keep_volume">不，保留音量按钮</string>
+    <string name="check_input_title">测试输入键</string>
+    <string name="check_input_description">按下遥控器上的输入按钮。您的设备是否切换到了另一个输入源？</string>
+    <string name="action_no_input">不，不要把它用在这个设备上。</string>
+    <string name="done_title">遥控器现在可以控制你的 %1$s</string>
+    <string name="done_description">电源键和音量键会发送红外指令。</string>
+    <string name="done_description_power_input">电源键、音量键和输入键会发送红外指令。</string>
+    <string name="done_description_input">音量键和输入键会发送红外指令。</string>
+    <string name="done_description_volume">音量按钮会发送红外指令。</string>
+    <string name="failed_title">没有 %1$s 编码可用</string>
+    <string name="failed_description">你可以再试一次，或者选择另一品牌。有些设备会以不同名称销售。</string>
     <string name="clear_title">清除遥控器的红外设置？</string>
     <string name="clear_description">从遥控器中移除红外编码，包括被其他应用设置的。遥控器会停止控制你的设备，直到它被重新设置。</string>
     <string name="clear_done">遥控器设置已清除</string>
-    <string name="clear_failed">遥控器无法到达</string>
+    <string name="clear_failed">够不到遥控器</string>
 </resources>

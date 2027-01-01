@@ -38,8 +38,17 @@
     <string name="action_try_again">Încercați din nou</string>
     <string name="action_skip">Săriți peste acest set de coduri</string>
     <string name="action_other_brand">Alegeți o altă marcă</string>
+    <string name="check_power_title">Încercați butonul de pornire</string>
+    <string name="check_power_description">Apăsați butonul de pornire de pe telecomandă: dispozitivul dvs. ar trebui să se oprească. Apăsați din nou pentru a-l reporni. A funcționat?</string>
+    <string name="action_keep_volume">Nu, păstrează doar butoanele de volum</string>
+    <string name="check_input_title">Încercați butonul de sursă</string>
+    <string name="check_input_description">Apăsați butonul de sursă de pe telecomandă. Dispozitivul dvs. comută la altă sursă?</string>
+    <string name="action_no_input">Nu, nu-l folosi pentru acest dispozitiv</string>
     <string name="done_title">Telecomanda controlează acum %1$s</string>
     <string name="done_description">Butoanele de pornire și volum trimit comenzi în infraroșu.</string>
+    <string name="done_description_power_input">Butoanele de pornire, volum și sursă trimit comenzi în infraroșu.</string>
+    <string name="done_description_input">Butoanele de volum și sursă trimit comenzi în infraroșu.</string>
+    <string name="done_description_volume">Butoanele de volum trimit comenzi în infraroșu.</string>
     <string name="failed_title">Niciun set de coduri %1$s nu a funcționat</string>
     <string name="failed_description">Le puteți încerca din nou sau puteți alege o altă marcă: unele dispozitive sunt vândute sub mai multe denumiri.</string>
     <string name="clear_title">Ștergeți configurarea IR a telecomenzii?</string>

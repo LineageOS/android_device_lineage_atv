@@ -112,6 +112,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     DocumentsUI
 
+PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
+    system/etc/permissions/com.android.documentsui.xml \
+    system/priv-app/DocumentsUI/%
+
 # Settings
 PRODUCT_PACKAGES += \
     TvSettingsTwoPanel
